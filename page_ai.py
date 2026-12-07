@@ -25,7 +25,7 @@ html_table(pd.DataFrame({
 
 st.markdown("**Python Streamlit app (this app)**")
 html_table(pd.DataFrame({
-    "Tab": ["PCA", "Data 1", "Data 2", "All tabs"],
+    "Tab": ["PCA", "Data 1", "Data 2"],
     "What AI did": [
         "Claude가 R Shiny PCA 탭을 Python으로 옮김: 저장된 PCA 결과(.rds)를 numpy 파일로 변환, 점수·복원·거리 계산과 화면을 Streamlit으로 다시 작성",
         "Claude가 직접 표준화, quasi-Poisson 회귀, F 검정, Spearman, leave-one-out 계산을 statsmodels/scipy로 옮기고 R 결과와 숫자를 대조",
