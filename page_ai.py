@@ -27,11 +27,10 @@ st.markdown("**Python Streamlit app (this app)**")
 html_table(pd.DataFrame({
     "Tab": ["PCA", "Data 1", "Data 2"],
     "What AI did": [
-        "Claude가 R Shiny PCA 탭을 Python으로 옮김: 저장된 PCA 결과(.rds)를 numpy 파일로 변환, 점수·복원·거리 계산과 화면을 Streamlit으로 다시 작성",
-        "Claude가 직접 표준화, quasi-Poisson 회귀, F 검정, Spearman, leave-one-out 계산을 statsmodels/scipy로 옮기고 R 결과와 숫자를 대조",
-        "Claude가 TF-IDF 탐색, 전처리 비교, 업종 비교(히트맵, 순위, 보고서 읽기)를 Python으로 옮기고 R 결과와 숫자를 대조",
-        "그래프를 plotly로 바꾸고, 캐시(st.cache_resource)와 fragment로 계산 효율을 높임"],
-    "What we did": ["P2의 부족한 점을 찾아 신발 디자인 중심 구성, 섹션 구성, 설명 방식과 같은 탭 방향 설정, 실행하며 오류를 찾고 결과가 개념적으로 맞는지 검토", "P2 결과 바탕으로 분석 방향 설정, 이상치 및 그 원인 탐색, 분석 결과 해석하고 앱 구성", "전처리 전 실제로 코드 치면서 데이터셋 확인 및 전처리 방향 잡기, 분석 범위와 비교할 업종 선택, 시각화 된 것을 보고 어느 부분에서 문제가 있었는지 찾고 수정"]}))
+        "PCA 탭 코드 초안 작성과 수정, 시각화 구현 방법과 배포 오류 해결 방법을 알려줌", "직접 표준화, Spearman 등의 분석 설명, Rshiny 코드 작성을 도와줌", "구현 전 시각화 예시를 보여줌, 매개변수나 몰랐던 함수 코드들을 알려줌, Rshiny와 Streamlit 작성 코드들을 알려줌"],
+    "What we did": ["P2의 부족한 점을 찾아 신발 디자인 중심 구성, 섹션 구성, 설명 방식과 같은 탭 방향 설정, 실행하며 오류를 찾고 결과가 개념적으로 맞는지 검토", 
+                    "P2 결과 바탕으로 분석 방향 설정, 이상치 및 그 원인 탐색, 분석 결과 해석하고 앱 구성", 
+                    "전처리 전 실제로 코드 치면서 데이터셋 확인 및 전처리 방향 잡기, 분석 범위와 비교할 업종 선택, 시각화 된 것을 보고 어느 부분에서 문제가 있었는지 찾고 수정"]}))
 
 st.markdown("#### Reflection")
 html_table(pd.DataFrame({
