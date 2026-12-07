@@ -131,15 +131,22 @@ def cb_k_num():
     st.session_state.pca_k = int(st.session_state.pca_k_num)
 
 
-if "pca_start" not in st.session_state:
-    set_start(make_start("avg", "Average shoe", np.zeros(K_MAX)))
-    st.session_state.pca_k = REC_K
-    st.session_state.pca_k_num = REC_K
-    st.session_state.pca_id = 1
-    st.session_state.pca_clicked = None
-    st.session_state.pca_clicked_k = 0
+# Streamlit forgets a widget's value when you open another tab, so we keep a copy ("pca_keep")
+# and put the values back when the PCA tab is opened again.
+ss = st.session_state
+if "pca_start" not in ss:
+    ss.pca_start = make_start("avg", "Average shoe", np.zeros(K_MAX))
+    ss.pca_clicked = None
+    ss.pca_clicked_k = 0
+keep = ss.get("pca_keep", {})
+defaults = {"pca_k": REC_K, "pca_k_num": REC_K, "pca_id": 1}
+defaults.update({f"pca_s_{j}": v for j, v in enumerate(slider_pos(ss.pca_start["scores"]))})
+for k, v in defaults.items():
+    if k not in ss:
+        ss[k] = keep.get(k, v)
+ss.pca_keep = {k: ss[k] for k in defaults}
 
-start = st.session_state.pca_start
+start = ss.pca_start
 K = int(st.session_state.pca_k)
 
 # ---------------- header ----------------
